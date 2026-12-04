@@ -1,197 +1,460 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ग्राम पंचायत बवानिया | कनीना, महेंद्रगढ़ (हरियाणा)</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="https://cloudflare.com">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ग्राम पंचायत बवानिया | Gram Panchayat Bawania - e-Governance Portal</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --saffron: #ea580c;
+      --saffron-soft: #fff7ed;
+      --india-green: #15803d;
+      --green-dark: #0f3d22;
+      --navy: #1e3a8a;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Tricolor Accent Strip */
+    .tricolor-bar {
+      height: 5px;
+      background: linear-gradient(90deg, #ff9933 33.3%, #ffffff 33.3% 66.6%, #138808 66.6%);
+    }
+
+    /* GIGW Government Utility Bar */
+    .gov-strip {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 0.4rem 5%;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .gov-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .gov-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .gov-btn.active-lang {
+      background: var(--saffron);
+      border-color: var(--saffron);
+    }
+
+    /* Official Emblem Header */
+    .main-header {
+      background: var(--surface);
+      padding: 1.15rem 5%;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .emblem-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .emblem-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--saffron), var(--india-green));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 10px rgba(21, 128, 61, 0.25);
+    }
+
+    .emblem-title h1 {
+      font-size: 1.35rem;
+      color: var(--green-dark);
+      line-height: 1.2;
+    }
+
+    .emblem-title p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-badges {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .digital-tag {
+      background: #ecfdf5;
+      color: var(--india-green);
+      border: 1px solid #a7f3d0;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background: var(--green-dark);
+      padding: 0 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      display: block;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.85rem 1.2rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      background: var(--india-green);
+    }
+
+    /* Live Ticker Bar */
+    .ticker-wrap {
+      background: var(--saffron-soft);
+      border-bottom: 1px solid #fed7aa;
+      padding: 0.55rem 5%;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .ticker-label {
+      background: var(--saffron);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(110deg, rgba(15, 61, 34, 0.94), rgba(21, 128, 61, 0.88)),
+                  url('https://unsplash.com') center/cover;
+      color: #fff;
+      padding: 4rem 5%;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: #dcfce7;
+      font-size: 1.02rem;
+      max-width: 600px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-saffron {
+      background: var(--saffron);
+      color: #fff;
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 0.8rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Sarpanch Profile Card in Hero */
+    .leader-card {
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--text-main);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      border-top: 4px solid var(--saffron);
+    }
+
+    .avatar-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      margin: 0 auto 0.75rem;
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+      border: 3px solid var(--india-green);
+    }
+
+    .leader-card h3 {
+      font-size: 1.1rem;
+      color: var(--green-dark);
+    }
+
+    .leader-role {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--saffron);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .leader-quote {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Container & Sections */
+    .container {
+      padding: 3.5rem 5%;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 1.75rem;
+      border-left: 4px solid var(--saffron);
+      padding-left: 0.85rem;
+    }
+
+    .section-title h3 {
+      font-size: 1.45rem;
+      color: var(--green-dark);
+    }
+
+    /* e-Panchayat Services Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--india-green);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #dcfce7;
+      color: var(--india-green);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin-bottom: 0.9rem;
+    }
+
+    /* Fund Transparency & Gram Sabha Split */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.75rem;
+    }
+
+    .fund-row {
+      margin-bottom: 1.15rem;
+    }
+
+    .fund-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .progress-bg {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--india-green), #22c55e);
+      border-radius: 999px;
+    }
+
+    /* Village Photo Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .gallery-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-thumb {
+      height: 165px;
+      background: #cbd5e1;
+      display: grid;
+      place-items: center;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .gallery-caption {
+      padding: 1rem;
+    }
+
+    .gallery-caption h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .gallery-caption span {
+      font-size: 0.8rem;
+      color: var(--india-green);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 3rem 5% 1.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    footer h4 {
+      color: #fff;
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+
+    footer ul {
+      list-style: none;
+      font-size: 0.88rem;
+    }
+
+    footer li {
+      margin-bottom: 0.45rem;
+    }
+
+    footer a {
+      color: #94a3b8;
+      text-decoration: none;
+    }
+
+    .copyright {
+      border-top: 1px solid #1e293b;
+      padding-top: 1.25rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 850px) {
+      .hero, .split-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Top Govt Bar -->
-    <div class="top-bar">
-        <div class="container flex-between">
-            <div class="govt-tag">
-                <span>🇮🇳 हरियाणा सरकार • पंचायती राज विभाग (महेंद्रगढ़)</span>
-            </div>
-            <div class="top-actions">
-                <div class="sync-pill">
-                    <span id="sync-indicator" class="dot"></span>
-                    <span id="sync-text">सिंक हो रहा है...</span>
-                </div>
-                <button id="manual-sync-btn" class="icon-btn" title="डेटा रिफ्रेश करें">
-                    <i class="fa-solid fa-rotate"></i>
-                </button>
-                <button id="theme-toggle" class="icon-btn" title="डार्क/लाइट मोड">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Main Sticky Header -->
-    <header class="glass-header">
-        <div class="container flex-between">
-            <div class="brand">
-                <div class="emblem-box">
-                    <i class="fa-solid fa-landmark-dome"></i>
-                </div>
-                <div>
-                    <h1>ग्राम पंचायत बवानिया</h1>
-                    <p>ब्लॉक कनीना • जिला महेंद्रगढ़ • पिन: 123034 • LGD: 31513</p>
-                </div>
-            </div>
-            <nav class="nav-links">
-                <a href="#overview"><i class="fa-solid fa-building-columns"></i> परिचय</a>
-                <a href="#demographics"><i class="fa-solid fa-chart-pie"></i> जनगणना</a>
-                <a href="#wards"><i class="fa-solid fa-users-rectangle"></i> वार्ड</a>
-                <a href="#voters"><i class="fa-solid fa-id-card"></i> मतदाता</a>
-                <a href="#schemes"><i class="fa-solid fa-hand-holding-heart"></i> योजनाएं</a>
-                <a href="#grievance" class="nav-cta"><i class="fa-solid fa-pen-to-square"></i> शिकायत</a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Live Notice Ticker -->
-    <div class="ticker-wrap">
-        <div class="container ticker-flex">
-            <span class="ticker-label"><i class="fa-solid fa-bullhorn"></i> ताज़ा सूचना</span>
-            <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
-                ग्राम पंचायत बवानिया डिजिटल पोर्टल में स्वागत है • परिवार पहचान पत्र (PPP) एवं आयुष्मान/चिरायु कार्ड अपडेट के लिए नजदीकी CSC केंद्र या सरल पोर्टल पर संपर्क करें • कनीना ब्लॉक वोटर लिस्ट एवं e-GramSwaraj विकास कार्य रिपोर्ट पोर्टल पर उपलब्ध है।
-            </marquee>
-        </div>
-    </div>
-
-    <!-- Hero Section -->
-    <section class="hero-modern">
-        <div class="hero-overlay"></div>
-        <div class="container hero-content">
-            <span class="pill-badge">✨ ई-ग्राम स्वराज एवं डिजिटल इंडिया पहल</span>
-            <h2>आदर्श एवं डिजिटल ग्राम पंचायत बवानिया</h2>
-            <p>पारदर्शी ग्राम शासन, सरकारी योजनाओं की सीधी जानकारी और ग्रामीण विकास कार्यों का एकीकृत मंच</p>
-            <div class="hero-badges" id="hero-meta"></div>
-            <div class="hero-btns">
-                <a href="#schemes" class="btn-hero-primary"><i class="fa-solid fa-file-signature"></i> सरकारी योजनाएं देखें</a>
-                <a href="#grievance" class="btn-hero-secondary"><i class="fa-solid fa-headset"></i> समस्या / सुझाव दर्ज करें</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Dashboard -->
-    <main class="container">
-
-        <!-- Quick Stats (Floating Up) -->
-        <section id="demographics" class="section floating-stats">
-            <div class="section-header flex-between">
-                <div>
-                    <h2 class="section-title">जनसंख्या एवं साक्षरता प्रोफ़ाइल</h2>
-                    <p class="section-sub">आधिकारिक जनगणना (Census) एवं LGD ग्राम कोड 62064 के अनुसार</p>
-                </div>
-                <span class="badge-source"><i class="fa-solid fa-circle-check"></i> प्रमाणित डेटा</span>
-            </div>
-            <div class="grid-4" id="stats-grid"></div>
-        </section>
-
-        <!-- Administrative Profile -->
-        <section id="overview" class="section">
-            <div class="section-header">
-                <h2 class="section-title">ग्राम परिचय एवं बुनियादी सुविधाएं</h2>
-                <p class="section-sub">बवानिया गाँव की प्रशासनिक, शैक्षणिक और संपर्क व्यवस्था</p>
-            </div>
-            <div class="grid-3" id="admin-cards"></div>
-        </section>
-
-        <!-- Ward Details -->
-        <section id="wards" class="section">
-            <div class="section-header flex-between">
-                <div>
-                    <h2 class="section-title">वार्ड अनुसार विवरण (Ward Directory)</h2>
-                    <p class="section-sub">अपने वार्ड नंबर, मोहल्ला या पंच का नाम खोजें</p>
-                </div>
-                <div class="search-wrapper">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="ward-search" placeholder="वार्ड या क्षेत्र खोजें..." class="search-box">
-                </div>
-            </div>
-            <div class="table-card">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>वार्ड नं.</th>
-                            <th>क्षेत्र / मोहल्ला</th>
-                            <th>पंच प्रतिनिधि</th>
-                            <th>अनुमानित मतदाता</th>
-                            <th>स्थिति</th>
-                        </tr>
-                    </thead>
-                    <tbody id="ward-table-body"></tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- Voter & Govt Portals -->
-        <section id="voters" class="section">
-            <div class="section-header">
-                <h2 class="section-title">मतदाता सेवाएं एवं लाइव सरकारी पोर्टल</h2>
-                <p class="section-sub">महेंद्रगढ़ जिला प्रशासन, चुनाव आयोग और पंचायत बजट के सीधे आधिकारिक लिंक</p>
-            </div>
-            <div class="grid-3" id="voter-cards"></div>
-        </section>
-
-        <!-- Schemes -->
-        <section id="schemes" class="section">
-            <div class="section-header">
-                <h2 class="section-title">प्रमुख सरकारी योजनाएं (हरियाणा एवं केंद्र)</h2>
-                <p class="section-sub">पात्रता और ऑनलाइन आवेदन के लिए आधिकारिक पोर्टल पर जाएं</p>
-            </div>
-            <div class="grid-3" id="schemes-grid"></div>
-        </section>
-
-        <!-- Citizen Grievance Form -->
-        <section id="grievance" class="section">
-            <div class="grievance-wrapper">
-                <div class="grievance-info">
-                    <span class="pill-badge dark">नागरिक संवाद</span>
-                    <h2>ग्रामीण शिकायत एवं विकास सुझाव पोर्टल</h2>
-                    <p>गाँव की सफाई, स्ट्रीट लाइट, पेयजल, गली निर्माण या किसी सरकारी योजना से जुड़ी समस्या सीधे ग्राम पंचायत तक पहुंचाएं।</p>
-                    <ul class="info-list">
-                        <li><i class="fa-solid fa-check-circle"></i> तुरंत संदर्भ संख्या (Reference ID) प्राप्त करें</li>
-                        <li><i class="fa-solid fa-check-circle"></i> वार्ड अनुसार समस्या का वर्गीकरण</li>
-                        <li><i class="fa-solid fa-check-circle"></i> ग्राम विकास के लिए नए सुझाव साझा करें</li>
-                    </ul>
-                </div>
-                <div class="form-card">
-                    <form id="complaint-form">
-                        <div class="input-group">
-                            <label>आपका पूरा नाम *</label>
-                            <input type="text" id="citizen-name" placeholder="उदा. राजेश कुमार" required>
-                        </div>
-                        <div class="grid-2">
-                            <div class="input-group">
-                                <label>मोबाइल नंबर *</label>
-                                <input type="tel" id="citizen-phone" placeholder="10 अंकों का नंबर" required>
-                            </div>
-                            <div class="input-group">
-                                <label>वार्ड चुनें *</label>
-                                <select id="ward-select" required>
-                                    <option value="">वार्ड सेलेक्ट करें</option>
-                                    <option value="Ward 1">वार्ड 1</option>
-                                    <option value="Ward 2">वार्ड 2</option>
-                                    <option value="Ward 3">वार्ड 3</option>
-                                    <option value="Ward 4">वार्ड 4</option>
-                                    <option value="Ward 5">वार्ड 5</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="input-group">
-                            <label>शिकायत / सुझाव का विषय *</label>
-                            <select id="issue-type" required>
-                                <option value="">विषय चुनें</option>
-                                <option value="Water/Drainage">पेयजल एवं नाली सफाई</option>
-                                <option value="Street Light">स्ट्रीट लाइट / बिजली व्यवस्था</option>
-                                <option value="Road/Gali">गली निर्माण / मरम्मत</option>
-                                <option value="Scheme">सरकारी योजना / पेंशन / PPP सहायता</option>
-                                <option value="Suggestion">गाँव विकास हेतु सुझाव</option>
-                            </select>
