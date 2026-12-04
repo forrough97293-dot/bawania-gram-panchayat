@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ग्राम पंचायत बवानिया (Bawania) | कनीना, महेंद्रगढ़ (हरियाणा)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Govt Sync Bar -->
+    <div class="top-bar">
+        <div class="container flex-between">
+            <span>🇮🇳 हरियाणा सरकार | पंचायती राज विभाग (महेंद्रगढ़)</span>
+            <div class="sync-status">
+                <span id="sync-indicator" class="dot"></span>
+                <span id="sync-text">सरकारी पोर्टल से डेटा सिंक हो रहा है...</span>
+                <button id="manual-sync-btn" title="Force Sync Data">🔄 Sync Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container flex-between">
+            <div class="logo">
+                <h1>ग्राम पंचायत बवानिया</h1>
+                <p>ब्लॉक: कनीना | जिला: महेंद्रगढ़ | पिन कोड: 123034 | LGD कोड: 31513</p>
+            </div>
+            <nav>
+                <a href="#overview">परिचय</a>
+                <a href="#demographics">जनगणना</a>
+                <a href="#wards">वार्ड विवरण</a>
+                <a href="#voters">मतदाता सूची</a>
+                <a href="#schemes">सरकारी योजनाएं</a>
+                <a href="#grievance">शिकायत / सुझाव</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="container">
+            <h2>डिजिटल ग्राम पंचायत बवानिया में आपका स्वागत है</h2>
+            <p>पारदर्शी प्रशासन, विकास कार्यों की लाइव ट्रैकिंग और नागरिक सेवाओं का एकीकृत पोर्टल</p>
+            <div class="hero-badges" id="hero-meta"></div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Overview & Representative Section -->
+        <section id="overview" class="section">
+            <h2 class="section-title">प्रशासनिक परिचय (Administrative Profile)</h2>
+            <div class="grid-3" id="admin-cards"></div>
+        </section>
+
+        <!-- Demographics / Population Section -->
+        <section id="demographics" class="section">
+            <div class="flex-between">
+                <h2 class="section-title">जनसंख्या एवं साक्षरता आंकड़े (Census 2011)</h2>
+                <span class="badge-source">स्रोत: जनगणना निदेशालय / LGD (62064)</span>
+            </div>
+            <div class="grid-4" id="stats-grid"></div>
+        </section>
+
+        <!-- Ward Details Section -->
+        <section id="wards" class="section">
+            <div class="flex-between">
+                <h2 class="section-title">वार्ड अनुसार विवरण (Ward-Wise Details)</h2>
+                <input type="text" id="ward-search" placeholder="वार्ड नंबर या पंच का नाम खोजें..." class="search-box">
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>वार्ड नं.</th>
+                            <th>क्षेत्र / मोहल्ला</th>
+                            <th>पंच का नाम</th>
+                            <th>अनुमानित मतदाता</th>
+                            <th>स्थिति</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ward-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Voter & Official Portals Section -->
+        <section id="voters" class="section">
+            <h2 class="section-title">मतदाता विवरण एवं आधिकारिक सरकारी लिंक</h2>
+            <div class="grid-3" id="voter-cards"></div>
+        </section>
+
+        <!-- Government Schemes (Yojnayen) -->
+        <section id="schemes" class="section">
+            <h2 class="section-title">प्रमुख सरकारी योजनाएं (हरियाणा एवं केंद्र सरकार)</h2>
+            <div class="grid-3" id="schemes-grid"></div>
+        </section>
+
+        <!-- Citizen Grievance / Suggestion Form -->
+        <section id="grievance" class="section">
+            <h2 class="section-title">ग्रामीण शिकायत एवं सुझाव पोर्टल</h2>
+            <div class="form-card">
+                <form id="complaint-form">
+                    <div class="grid-2">
+                        <input type="text" id="citizen-name" placeholder="आपका पूरा नाम *" required>
+                        <input type="tel" id="citizen-phone" placeholder="मोबाइल नंबर *" required>
+                    </div>
+                    <div class="grid-2">
+                        <select id="ward-select" required>
+                            <option value="">अपना वार्ड चुनें *</option>
+                            <option value="Ward 1">वार्ड 1</option>
+                            <option value="Ward 2">वार्ड 2</option>
+                            <option value="Ward 3">वार्ड 3</option>
+                            <option value="Ward 4">वार्ड 4</option>
+                            <option value="Ward 5">वार्ड 5</option>
+                        </select>
+                        <select id="issue-type" required>
+                            <option value="">विषय चुनें *</option>
+                            <option value="Water/Drainage">पेयजल एवं नाली सफाई</option>
+                            <option value="Street Light">स्ट्रीट लाइट / बिजली</option>
+                            <option value="Road/Gali">गली निर्माण / मरम्मत</option>
+                            <option value="Scheme">सरकारी योजना सहायता</option>
+                            <option value="Suggestion">विकास सुझाव</option>
+                        </select>
+                    </div>
+                    <textarea id="issue-desc" rows="4" placeholder="अपनी समस्या या सुझाव विस्तार से लिखें..." required></textarea>
+                    <button type="submit" class="btn-primary">शिकायत / सुझाव दर्ज करें</button>
+                </form>
+                <div id="form-feedback" class="feedback-msg"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 ग्राम पंचायत बवानिया (कनीना ब्लॉक, जिला महेंद्रगढ़, हरियाणा)। सर्वाधिकार सुरक्षित।</p>
+            <p class="small-text">अंतिम डेटा सिंक: <span id="last-updated-time">--</span> | eGramSwaraj & Data.gov.in API Ready</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
